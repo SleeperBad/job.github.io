@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Калькулятор выпитого алкоголя для автомобилистов</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Калькулятор выпитого алкоголя для автомобилистов</h1>
+      <p class="subtitle">
+        Примерный расчёт по формуле Видмарка. Легальный порог в РФ: 0,16 мг/л в выдыхаемом воздухе.
+      </p>
+    </header>
+
+    <form id="calc-form" class="calc-form" novalidate>
+      <section class="panel">
+        <h2>Данные</h2>
+
+        <div class="form-grid">
+          <fieldset class="field field-gender">
+            <legend>Пол</legend>
+            <div class="segmented">
+              <label>
+                <input type="radio" name="gender" value="male" checked>
+                <span>Мужчина</span>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="female">
+                <span>Женщина</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Вес, кг</span>
+            <input
+              id="weight"
+              name="weight"
+              type="number"
+              min="1"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="80"
+              required
+            >
+          </label>
+
+          <label class="field">
+            <span>Время с момента первого напитка, часы</span>
+            <input
+              id="hours"
+              name="hours"
+              type="number"
+              min="0"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="2.5"
+              required
+            >
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Напитки</h2>
+            <p class="hint">Объём — в мл, крепость — в процентах. Пример: 500 мл, 4,5 %.</p>
+          </div>
+          <button type="button" id="add-drink" class="btn btn-secondary">Добавить напиток</button>
+        </div>
+
+        <div id="drinks-list" class="drinks-list"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="reset-btn" class="btn btn-ghost">Сбросить</button>
+      </div>
+    </form>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="metrics">
+        <article class="metric">
+          <span class="metric-label">BAC</span>
+          <strong id="bac-value">0.00</strong>
+          <small>‰, концентрация в крови</small>
+        </article>
+
+        <article class="metric">
+          <span class="metric-label">BrAC</span>
+          <strong id="brac-value">0.00</strong>
+          <small>мг/л, выдыхаемый воздух</small>
+        </article>
+
+        <article class="metric">
+          <span class="metric-label">Полное выведение</span>
+          <strong id="time-remaining">0 ч 0 мин</strong>
+          <small>осталось примерно</small>
+        </article>
+      </div>
+
+      <div id="status" class="status status-neutral">Проверьте данные</div>
+      <p id="threshold-info" class="threshold-info">
+        Легальный порог РФ: 0,16 мг/л в выдыхаемом воздухе (~0,336‰ в крови).
+      </p>
+      <p id="validation-message" class="validation-message" role="alert"></p>
+    </section>
+
+    <footer class="disclaimer">
+      Расчёт является приблизительным и не может использоваться как юридическое доказательство. Не садитесь за руль после употребления алкоголя.
+    </footer>
+  </main>
+</body>
+</html>
